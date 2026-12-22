@@ -7,4 +7,15 @@
     -->
     <Authors>Miguel de Icaza, Charlie Kindel (@tig), @BDisp</Authors>
   </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+       GitVersion 6.8.2 hashes the git directory for its disk-cache key and gets the path wrong when
+       this repository is a submodule of a git worktree: it looks for
+       <superproject>/.git/worktrees/<name>/modules/refs, which does not exist, and the build fails.
+       The version it calculates is right; only the cache breaks, so skip the cache. It must be set
+       here, before GitVersion's own props read it.
+    -->
+    <GitVersion_NoCacheEnabled>true</GitVersion_NoCacheEnabled>
+  </PropertyGroup>
 </Project>
