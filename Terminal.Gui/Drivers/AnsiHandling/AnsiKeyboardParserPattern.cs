@@ -88,7 +88,9 @@ public abstract class AnsiKeyboardParserPattern
             key = key.WithAlt;
         }
 
-        if ((modifiers & 0b100) != 0)
+        // Super (Cmd on macOS) has no Key modifier of its own. Dropping it would turn Cmd+C into a typed
+        // 'c', so it acts as Ctrl: Cmd+C/V/X copy, paste and cut as they do in every other Mac app.
+        if ((modifiers & 0b100) != 0 || (modifiers & 0b1000) != 0)
         {
             key = key.WithCtrl;
         }

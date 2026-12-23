@@ -364,6 +364,28 @@ public class KittyKeyboardParsingTests
         Assert.Equal (ModifierKey.None, key.ModifierKey);
     }
 
+    // Claude - Opus 5.5
+    [Fact]
+    public void KittyPattern_SuperModifier_ActsAsCtrl ()
+    {
+        // ESC[99;9u = 'c', Super (modifiers=9 → 8=Super), as Cmd+C arrives on macOS
+        Key? key = _pattern.GetKey ("\u001b[99;9u");
+
+        Assert.NotNull (key);
+        Assert.Equal (Key.C.WithCtrl, key);
+    }
+
+    // Claude - Opus 5.5
+    [Fact]
+    public void KittyPattern_SuperShiftModifier_ActsAsCtrlShift ()
+    {
+        // ESC[122;10u = 'z', Super+Shift (modifiers=10 → 9=Shift|Super)
+        Key? key = _pattern.GetKey ("\u001b[122;10u");
+
+        Assert.NotNull (key);
+        Assert.Equal (Key.Z.WithCtrl.WithShift, key);
+    }
+
     [Fact]
     public void KittyPattern_LeftSuper_Standalone ()
     {
